@@ -45,6 +45,6 @@ public class SignupController {
         // Keep the name and email; clear the password fields.
         form.setPassword("");
         form.setConfirmPassword("");
-        return "auth/signup";
+        return "public/auth/signup";
     }
 }
