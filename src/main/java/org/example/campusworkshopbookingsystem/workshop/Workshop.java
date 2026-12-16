@@ -1,8 +1,11 @@
 package org.example.campusworkshopbookingsystem.workshop;
 
 import jakarta.persistence.*;
+import org.example.campusworkshopbookingsystem.booking.Booking;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "workshop")
@@ -47,6 +50,9 @@ public class Workshop {
 
     @Column(nullable = false, name = "start_time")
     private LocalDateTime startTime;
+
+    @OneToMany(mappedBy = "workshop", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Booking> bookings = new ArrayList<>();
 
     public Long getId() {
         return id;
