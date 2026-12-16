@@ -1,3 +1,6 @@
+# Please uncomment and run these scripts first in mysql if you want to use our group's username, password and database name in the application.properties file.
+
+
 # create database workshop_hub;
 #
 # create user 'workshop_user'@'localhost' identified by 'workshop123';

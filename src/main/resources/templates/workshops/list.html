@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<!--    <head th:replace="~{fragments/layout :: head('Workshops')}">-->
+    <title>Workshops</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<!--<header th:replace="~{fragments/layout :: header}"></header>-->
+
+<main class="container">
+<!--    <div th:replace="~{fragments/layout :: flash}"></div>-->
+
+    <div class="page-heading">
+        <div>
+            <h1>Upcoming workshops</h1>
+            <p class="muted">Earliest start time first. Full workshops are listed too.</p>
+        </div>
+    </div>
+
+<!--    filters (since we are a team of three). -->
+<!--    added plain html suggestions for optimization-->
+    <form class="filter-bar" th:action="@{/workshops}" th:object="${filter}" method="get">
+        <div class="field">
+            <label for="category">Category</label>
+            <input type="text" id="category" th:field="*{category}" list="category-options" placeholder="Any category">
+            <datalist id="category-options">
+                <option th:each="c : ${categories}" th:value="${c}"></option>
+            </datalist>
+        </div>
+        <div class="field">
+            <label for="title">Title keyword</label>
+            <input type="text" id="title" th:field="*{title}" placeholder="e.g. java">
+        </div>
+        <div class="field">
+            <label for="presenter">Presenter</label>
+            <input type="text" id="presenter" th:field="*{presenter}" list="presenter-options" placeholder="Any presenter">
+            <datalist id="presenter-options">
+                <option th:each="p : ${presenters}" th:value="${p}"></option>
+            </datalist>
+        </div>
+        <div class="filter-actions">
+            <button type="submit" class="button">Filter</button>
+            <a class="button button-secondary" th:href="@{/workshops}" th:if="${filter.active}">Clear</a>
+        </div>
+    </form>
+
+    <div class="empty-state" th:if="${#lists.isEmpty(workshops)}">
+        <p th:if="${filter.active}">No workshops match your filters.</p>
+        <p th:unless="${filter.active}">There are no upcoming workshops right now.</p>
+    </div>
+
+    <div class="table-wrap" th:unless="${#lists.isEmpty(workshops)}">
+        <table class="data-table">
+            <thead>
+            <tr>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Presenter</th>
+                <th>Starts</th>
+                <th>Length</th>
+                <th>Seats left</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="w : ${workshops}">
+                <td class="strong" th:text="${w.title}">Workshop</td>
+                <td><span class="tag" th:text="${w.category}">Category</span></td>
+                <td th:text="${w.presenter}">Presenter</td>
+                <td th:text="${#temporals.format(w.startTime, 'EEE, MMM d, yyyy h:mm a')}">Start</td>
+                <td th:text="${w.durationMinutes} + ' min'">60 min</td>
+                <td>
+                    <span class="badge badge-full" th:if="${w.full}">Full</span>
+                    <span th:unless="${w.full}" th:text="${w.seatsLeft} + ' of ' + ${w.capacity}">5 of 20</span>
+                </td>
+                <td><a th:href="@{/workshops/{id}(id=${w.id})}">Details</a></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<!--<footer th:replace="~{fragments/layout :: footer}"></footer>-->
+</body>
+</html>
