@@ -1,8 +1,8 @@
 --   Demo data. All info is fictional; classroom demo logins are listed in README.md.
---   admin@campus.test / Admin (ADMIN)
---   alex.student@campus.test    / Student (STUDENT)
---   bella.student@campus.test   / Student (STUDENT)
---   chris.student@campus.test   / Student (STUDENT, no bookings - to be used for "full" and "started" refusals)
+--   admin@campus.test / Admin@2221 (ADMIN)
+--   alex.student@campus.test / Student@2221 (STUDENT)
+--   bella.student@campus.test / Student@2221 (STUDENT)
+--   chris.student@campus.test / Student@2221 (STUDENT, no bookings - to be used for "full" and "started" refusals)
 
 INSERT INTO app_user (full_name, email, password_hash, role) VALUES
      ('Workshop Administrator', 'admin@campus.test', '$2a$10$ky.n//seSdipib7ElgE2leTtnWpbpiJY2orRK8tP83oii6.wfyu7W', 'ADMIN'),

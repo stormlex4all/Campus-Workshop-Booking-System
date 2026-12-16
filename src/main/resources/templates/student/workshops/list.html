@@ -1,15 +1,13 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
-<!--    <head th:replace="~{fragments/layout :: head('Workshops')}">-->
+<head th:replace="~{fragments/layout :: head('Workshops')}">
     <title>Workshops</title>
-    <link rel="stylesheet" th:href="@{/css/styles.css}">
 </head>
 <body>
-<!--<header th:replace="~{fragments/layout :: header}"></header>-->
+<header th:replace="~{fragments/layout :: header}"></header>
 
 <main class="container">
-<!--    <div th:replace="~{fragments/layout :: flash}"></div>-->
+    <div th:replace="~{fragments/layout :: flash}"></div>
 
     <div class="page-heading">
         <div>
@@ -74,7 +72,7 @@
                     <span class="badge badge-full" th:if="${w.full}">Full</span>
                     <span th:unless="${w.full}" th:text="${w.seatsLeft} + ' of ' + ${w.capacity}">5 of 20</span>
                 </td>
-                <td><a th:href="@{/workshops/{id}(id=${w.id})}">Details</a></td>
+                <td><a th:href="@{/templates/student/workshops/{id}(id=${w.id})}">Details</a></td>
             </tr>
             </tbody>
         </table>
