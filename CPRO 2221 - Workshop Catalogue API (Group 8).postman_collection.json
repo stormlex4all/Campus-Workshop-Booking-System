@@ -1,0 +1,710 @@
+{
+  "info": {
+    "_postman_id": "bc38d508-422a-4bf7-b7b7-76dec16df5c6",
+    "name": "CPRO 2221 - Workshop Catalogue API (Group 8)",
+    "description": "Campus Workshop Booking System, Phase 1. Team of three: Ifeanyi, John, Annette.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "8787596"
+  },
+  "item": [
+    {
+      "name": "1. Core scenarios (C1-C16)",
+      "item": [
+        {
+          "name": "C1 - List all workshops",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/workshops",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "workshops"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "C2 - Filter category with multiple workshops (career)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/workshops?category=career",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "workshops"
+              ],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "career"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "C3 - Filter category absent from data (Cooking)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/workshops?category=Cooking",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "workshops"
+              ],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "Cooking"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "C4 - Retrieve existing workshop (id 1)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/workshops/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "workshops",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "C5 - Retrieve unused numeric ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/workshops/99999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "workshops",
+                "99999"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "C6 - Invalid ID format (abc)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/workshops/abc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "workshops",
+                "abc"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "C7 - Create workshop (complete JSON)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Introduction to Cloud Computing\",\n  \"category\": \"Digital Skills\",\n  \"presenter\": \"Tobias Wren\",\n  \"durationMinutes\": 90,\n  \"capacity\": 20\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/workshops",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "workshops"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "C8 - After restart, retrieve C7 record",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/workshops/11",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "workshops",
+                "11"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "C9 - Update C7 record (capacity 20 -> 32)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Introduction to Cloud Computing\",\n  \"category\": \"Digital Skills\",\n  \"presenter\": \"Tobias Wren\",\n  \"durationMinutes\": 120,\n  \"capacity\": 32\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/workshops/11",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "workshops",
+                "11"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "C10 - After restart, retrieve updated C7 record",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/workshops/11",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "workshops",
+                "11"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "C11 - Update unused ID",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Ghost Workshop\",\n  \"category\": \"Career\",\n  \"presenter\": \"Nadia Ferreira\",\n  \"durationMinutes\": 60,\n  \"capacity\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/workshops/99999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "workshops",
+                "99999"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "C12a - Snapshot existing workshop 1",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/workshops/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "workshops",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "C12b - POST with extra existing id (id: 1)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 1,\n  \"title\": \"Public Speaking Confidence\",\n  \"category\": \"Student Development\",\n  \"presenter\": \"Grace Mbeki\",\n  \"durationMinutes\": 60,\n  \"capacity\": 25\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/workshops",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "workshops"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "C12c - Confirm workshop 1 unchanged",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/workshops/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "workshops",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "C13 - POST malformed JSON",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Broken JSON Workshop\",\n  \"category\": \"Career\",\n  \"presenter\": \"Priya Raman\",\n  \"durationMinutes\": 60,\n  \"capacity\": 20\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/workshops",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "workshops"
+              ]
+            },
+            "description": "The closing brace is missing on purpose."
+          },
+          "response": []
+        },
+        {
+          "name": "C14 - Delete C7 record",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/workshops/11",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "workshops",
+                "11"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "C15a - Retrieve deleted record",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/workshops/11",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "workshops",
+                "11"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "C15b - Delete record again",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/workshops/11",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "workshops",
+                "11"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "C16 - After restart, retrieve deleted record",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/workshops/11",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "workshops",
+                "11"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "2. Additional scenarios for teams of three (S1-S6)",
+      "item": [
+        {
+          "name": "S1 - Title search, multiple matches (jAvA)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/workshops/search?title=jAvA",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "workshops",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "title",
+                  "value": "jAvA"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "S2 - Title search, keyword absent (blockchain)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/workshops/search?title=blockchain",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "workshops",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "title",
+                  "value": "blockchain"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "S3 - Presenter filter, multiple matches (pRIYA rAMAN)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/workshops/by-presenter?presenter=pRIYA%20rAMAN",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "workshops",
+                "by-presenter"
+              ],
+              "query": [
+                {
+                  "key": "presenter",
+                  "value": "pRIYA%20rAMAN"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "S4 - Presenter filter, presenter absent (Olivia Hartmann)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/workshops/by-presenter?presenter=Olivia%20Hartmann",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "workshops",
+                "by-presenter"
+              ],
+              "query": [
+                {
+                  "key": "presenter",
+                  "value": "Olivia%20Hartmann"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "S5 - Title search without title parameter",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/workshops/search",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "workshops",
+                "search"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "S6 - Presenter filter without presenter parameter",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/workshops/by-presenter",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "workshops",
+                "by-presenter"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ]
+}

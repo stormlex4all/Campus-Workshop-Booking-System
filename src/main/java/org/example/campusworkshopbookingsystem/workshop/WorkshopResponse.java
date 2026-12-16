@@ -1,4 +1,4 @@
-package org.example.campusworkshopbookingsystem;
+package org.example.campusworkshopbookingsystem.workshop;
 
 public record WorkshopResponse(Long id, String title, String category, String presenter, Integer durationMinutes, Integer capacity) {
 

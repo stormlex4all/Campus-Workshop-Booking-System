@@ -1,6 +1,8 @@
-package org.example.campusworkshopbookingsystem;
+package org.example.campusworkshopbookingsystem.workshop;
 
 import jakarta.persistence.*;
+
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "workshop")
@@ -42,6 +44,9 @@ public class Workshop {
 
     @Column(nullable = false)
     private  Integer capacity;
+
+    @Column(nullable = false, name = "start_time")
+    private LocalDateTime startTime;
 
     public Long getId() {
         return id;
@@ -89,5 +94,18 @@ public class Workshop {
 
     public void setCapacity(int capacity) {
         this.capacity = capacity;
+    }
+
+    public LocalDateTime getStartTime() {
+        return startTime;
+    }
+
+    public void setStartTime(LocalDateTime startTime) {
+        this.startTime = startTime;
+    }
+
+    /** A workshop has started if the current time is at or after its start time. */
+    public boolean hasStartedAt(LocalDateTime now) {
+        return !now.isBefore(startTime);
     }
 }
