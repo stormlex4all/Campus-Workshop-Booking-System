@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Home')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="container">
+    <div th:replace="~{fragments/layout :: flash}"></div>
+
+    <section class="hero">
+        <p class="eyebrow">Red Deer Polytechnic · Student Services</p>
+        <h1>Campus Workshop Booking System</h1>
+        <p class="lead">
+            Discover technical, career and everyday-skills workshops on campus, see how many seats are left,
+            and reserve your place in a few clicks. Staff publish workshops and keep track of who has registered.
+        </p>
+
+        <div class="hero-actions" sec:authorize="isAnonymous()">
+            <a class="button" th:href="@{/login}">Log in</a>
+            <a class="button button-secondary" th:href="@{/signup}">Create a student account</a>
+        </div>
+<!--        <div class="hero-actions" sec:authorize="hasRole('STUDENT')">-->
+<!--            <a class="button" th:href="@{/workshops}">Browse workshops</a>-->
+<!--            <a class="button button-secondary" th:href="@{/bookings}">My bookings</a>-->
+<!--        </div>-->
+<!--        <div class="hero-actions" sec:authorize="hasRole('ADMIN')">-->
+<!--            <a class="button" th:href="@{/admin/workshops}">Manage workshops</a>-->
+<!--        </div>-->
+    </section>
+
+    <section class="feature-grid">
+        <div class="card">
+            <h2>Browse</h2>
+            <p>See every upcoming workshop in start-time order with its presenter, duration and seats left.</p>
+        </div>
+        <div class="card">
+            <h2>Book</h2>
+            <p>Reserve a seat while seats remain and the workshop has not started.</p>
+        </div>
+        <div class="card">
+            <h2>Manage</h2>
+            <p>Review your bookings and cancel any time before the workshop begins.</p>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

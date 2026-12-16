@@ -22,7 +22,7 @@ public class WorkshopController {
         model.addAttribute("workshops", workshops);
         model.addAttribute("categories", workshopService.findUpcomingCategories(workshops));
         model.addAttribute("presenters", workshopService.findUpcomingPresenters(workshops));
-        return "workshops/list";
+        return "student/workshops/list";
     }
 
 //    @GetMapping("/{id}")

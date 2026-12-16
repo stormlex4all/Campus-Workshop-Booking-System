@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<!-- Shared <head>: usage th:replace="~{fragments/layout :: head('Page title')}" -->
+<head th:fragment="head(pageTitle)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${pageTitle} + ' · Campus Workshops'">Campus Workshops</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+
+<body>
+
+<!-- Shared header and role-based navigation -->
+<header th:fragment="header" class="site-header">
+    <div class="header-inner">
+        <a class="brand" th:href="@{/}">
+            <span class="brand-mark">CW</span>
+            <span>Campus Workshops</span>
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+            <th:block sec:authorize="isAnonymous()">
+                <a th:href="@{/login}">Log in</a>
+                <a class="nav-button" th:href="@{/signup}">Sign up</a>
+            </th:block>
+
+            <th:block sec:authorize="hasRole('STUDENT')">
+                <a th:href="@{/workshops}">Workshops</a>
+                <a th:href="@{/bookings}">My bookings</a>
+            </th:block>
+
+            <th:block sec:authorize="hasRole('ADMIN')">
+                <a th:href="@{/admin/workshops}">Manage workshops</a>
+            </th:block>
+
+            <th:block sec:authorize="isAuthenticated()">
+                <span class="nav-user" sec:authentication="principal.fullName">Full Name</span>
+                <form class="inline-form" th:action="@{/logout}" method="post">
+                    <button type="submit" class="link-button">Log out</button>
+                </form>
+            </th:block>
+        </nav>
+    </div>
+</header>
+
+<!-- Flash messages (set with RedirectAttributes.addFlashAttribute) -->
+<div th:fragment="flash">
+    <div class="alert alert-success" role="status" th:if="${successMessage}" th:text="${successMessage}">Saved.</div>
+    <div class="alert alert-error" role="alert" th:if="${errorMessage}" th:text="${errorMessage}">Refused.</div>
+</div>
+
+<!-- Shared footer -->
+<footer th:fragment="footer" class="site-footer">
+    <p>Campus Workshop Booking System · CPRO 2221 Final Project · Red Deer Polytechnic</p>
+</footer>
+
+</body>
+</html>

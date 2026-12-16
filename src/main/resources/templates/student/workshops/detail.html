@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${detail.workshop.title})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="container narrow" th:with="w=${detail.workshop}">
+    <div th:replace="~{fragments/layout :: flash}"></div>
+
+    <p><a th:href="@{/workshops}">&larr; Back to workshops</a></p>
+
+    <section class="card">
+        <span class="tag" th:text="${w.category}">Category</span>
+        <h1 th:text="${w.title}">Workshop title</h1>
+
+        <dl class="details">
+            <dt>Presenter</dt>
+            <dd th:text="${w.presenter}">Presenter</dd>
+            <dt>Duration</dt>
+            <dd th:text="${w.durationMinutes} + ' minutes'">60 minutes</dd>
+            <dt>Start time</dt>
+            <dd th:text="${#temporals.format(w.startTime, 'EEEE, MMMM d, yyyy h:mm a')}">Start</dd>
+            <dt>Capacity</dt>
+            <dd th:text="${w.capacity}">20</dd>
+            <dt>Seats left</dt>
+            <dd th:text="${w.seatsLeft}">5</dd>
+        </dl>
+
+        <div class="booking-action" th:switch="${detail.availabilityName}">
+            <p th:case="'REGISTRATION_CLOSED'" class="status status-closed">Registration closed</p>
+            <div th:case="'ALREADY_BOOKED'">
+                <p class="status status-booked">Already booked</p>
+                <a th:href="@{/bookings}">View my bookings</a>
+            </div>
+            <p th:case="'FULL'" class="status status-full">Full</p>
+            <form th:case="*" th:action="@{/workshops/{id}/book(id=${w.id})}" method="post">
+                <button type="submit" class="button">Book a seat</button>
+            </form>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
