@@ -1,5 +1,7 @@
 package org.example.campusworkshopbookingsystem.workshop;
 
+import org.example.campusworkshopbookingsystem.security.AppUserPrincipal;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -25,9 +27,9 @@ public class WorkshopController {
         return "student/workshops/list";
     }
 
-//    @GetMapping("/{id}")
-//    public String detail(@PathVariable Long id, @AuthenticationPrincipal AppUserPrincipal principal, Model model) {
-//        model.addAttribute("detail", workshopService.getDetail(id, principal.getId()));
-//        return "workshops/detail";
-//    }
+    @GetMapping("/{id}")
+    public String detail(@PathVariable Long id, @AuthenticationPrincipal AppUserPrincipal principal, Model model) {
+        model.addAttribute("detail", workshopService.getDetail(id, principal.getId()));
+        return "student/workshops/detail";
+    }
 }
