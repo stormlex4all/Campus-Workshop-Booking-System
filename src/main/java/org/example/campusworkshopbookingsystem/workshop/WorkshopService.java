@@ -6,7 +6,9 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Clock;
 import java.time.LocalDateTime;
+import java.util.Comparator;
 import java.util.List;
+import java.util.stream.Stream;
 
 @Service
 @Transactional(readOnly = true)
@@ -59,10 +61,10 @@ public class WorkshopService {
         List<Workshop> workshops = (category == null && title == null && presenter == null)
                 ? workshopRepository.findAllByStartTimeIsAfterOrderByStartTimeAsc(now)
                 : workshopRepository.findByCategoryIgnoreCaseOrPresenterIgnoreCaseOrTitleContainingIgnoreCaseAndStartTimeIsAfterOrderByStartTimeAsc(
-                WorkshopFilter.clean(filter.getCategory()),
-                WorkshopFilter.clean(filter.getPresenter()),
-                WorkshopFilter.clean(filter.getTitle()),
-                now);
+                    category,
+                    presenter,
+                    title,
+                    now);
         return toWorkshopViewModels(workshops, now);
     }
 
