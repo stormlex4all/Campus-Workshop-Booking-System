@@ -1,4 +1,4 @@
-package org.example.campusworkshopbookingsystem;
+package org.example.campusworkshopbookingsystem.web;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.AnonymousAuthenticationToken;
