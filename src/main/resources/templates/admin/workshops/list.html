@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Manage workshops')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="container wide">
+    <div th:replace="~{fragments/layout :: flash}"></div>
+
+    <div class="page-heading">
+        <div>
+            <h1>Manage workshops</h1>
+            <p class="muted">All workshops, past and upcoming, earliest start first.</p>
+        </div>
+        <a class="button" th:href="@{/admin/workshops/new}">+ New workshop</a>
+    </div>
+
+    <div class="empty-state" th:if="${#lists.isEmpty(workshops)}">
+        <p>No workshops yet.</p>
+    </div>
+
+    <div class="table-wrap" th:unless="${#lists.isEmpty(workshops)}">
+        <table class="data-table">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Start time</th>
+                <th>Capacity</th>
+                <th>Bookings</th>
+                <th>Seats left</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="w : ${workshops}" th:classappend="${w.started} ? 'row-past'">
+                <td th:text="${w.id}">1</td>
+                <td class="strong" th:text="${w.title}">Workshop</td>
+                <td th:text="${#temporals.format(w.startTime, 'MMM d, yyyy h:mm a')}">Start</td>
+                <td th:text="${w.capacity}">20</td>
+                <td th:text="${w.bookingCount}">3</td>
+                <td>
+                    <span class="badge badge-full" th:if="${w.full}">Full</span>
+                    <span th:unless="${w.full}" th:text="${w.seatsLeft}">17</span>
+                </td>
+                <td>
+                    <span class="badge badge-past" th:if="${w.started}">Past</span>
+                    <span class="badge badge-upcoming" th:unless="${w.started}">Upcoming</span>
+                </td>
+                <td class="actions">
+                    <a th:href="@{/admin/workshops/{id}/edit(id=${w.id})}">Edit</a>
+                    <a th:href="@{/admin/workshops/{id}/registrations(id=${w.id})}">Registrations</a>
+                    <form class="inline-form" th:action="@{/admin/workshops/{id}/delete(id=${w.id})}" method="post"
+                          th:data-title="${w.title}"
+                          onsubmit="return confirm('Delete the workshop &quot;' + this.dataset.title + '&quot;? This cannot be undone.');">
+                        <button type="submit" class="link-button danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

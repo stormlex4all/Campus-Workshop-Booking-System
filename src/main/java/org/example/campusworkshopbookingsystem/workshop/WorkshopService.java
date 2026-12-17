@@ -7,7 +7,6 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.Clock;
 import java.time.LocalDateTime;
 import java.util.List;
-import java.util.Optional;
 
 @Service
 @Transactional(readOnly = true)
@@ -23,45 +22,9 @@ public class WorkshopService {
         this.clock = clock;
     }
 
-    @Transactional
-    public WorkshopResponse add(WorkshopRequest request) {
-        Workshop workshop = new Workshop(
-                request.title(),
-                request.category(),
-                request.presenter(),
-                request.durationMinutes(),
-                request.capacity());
-        throw new RuntimeException("Not implemented");
-
-//        return WorkshopResponse.fromWorkshop(repository.save(workshop));
-    }
-
-    @Transactional
-    public Optional<WorkshopResponse> update(Long id, WorkshopRequest request) {
-        return workshopRepository.findById(id)
-            .map(existing -> {
-                existing.changeDetails(
-                        request.title(),
-                        request.category(),
-                        request.presenter(),
-                        request.durationMinutes(),
-                        request.capacity());
-
-                return WorkshopResponse.fromWorkshop(existing);
-        });
-    }
-
-    @Transactional
-    public boolean delete(Long id) {
-        if (!workshopRepository.existsById(id)) {
-            return false;
-        }
-        workshopRepository.deleteById(id);
-        return true;
-    }
-
 //    phase two started
 
+//    students
     public List<String> findUpcomingCategories(List<WorkshopViewModel> workshops) {
         return workshops.stream()
             .map(WorkshopViewModel::getCategory)
@@ -103,9 +66,74 @@ public class WorkshopService {
         return toWorkshopViewModels(workshops, now);
     }
 
+
+    // ----- Administrator -----
+
+    /** All workshops, past and upcoming, earliest start first. */
+    public List<WorkshopViewModel> findAllForAdmin() {
+        return toWorkshopViewModels(workshopRepository.findAllByOrderByStartTimeAscIdAsc(), now());
+    }
+
+    public WorkshopForm getForm(Long workshopId) {
+        return WorkshopForm.from(findWorkshop(workshopId));
+    }
+
+    public boolean isInFuture(LocalDateTime startTime) {
+        return startTime != null && startTime.isAfter(now());
+    }
+
+    @Transactional
+    public Workshop create(WorkshopForm form) {
+        if (!isInFuture(form.getStartTime())) {
+            throw new WorkshopRuleException("startTime", "A new workshop must start in the future.");
+        }
+        Workshop workshop = new Workshop(
+                form.getTitle().trim(),
+                form.getCategory().trim(),
+                form.getPresenter().trim(),
+                form.getDurationMinutes(),
+                form.getCapacity(),
+                form.getStartTime());
+        return workshopRepository.save(workshop);
+    }
+
+    /** Updates the existing row, so the workshop keeps its ID. */
+    @Transactional
+    public Workshop update(Long workshopId, WorkshopForm form) {
+        Workshop workshop = findWorkshop(workshopId);
+        long bookingCount = bookingRepository.countByWorkshopId(workshopId);
+        if (form.getCapacity() < bookingCount) {
+            throw new WorkshopRuleException("capacity",
+                    "Capacity cannot be lower than the current booking count (" + bookingCount + ").");
+        }
+        workshop.changeDetails(
+                form.getTitle().trim(),
+                form.getCategory().trim(),
+                form.getPresenter().trim(),
+                form.getDurationMinutes(),
+                form.getCapacity(),
+                form.getStartTime());
+        return workshop;
+    }
+
+    /** Deletes the workshop only when nobody has booked it. Returns the deleted title. */
+    @Transactional
+    public String delete(Long workshopId) {
+        Workshop workshop = findWorkshop(workshopId);
+        long bookingCount = bookingRepository.countByWorkshopId(workshopId);
+        if (bookingCount > 0) {
+            throw new WorkshopRuleException(null, "\"" + workshop.getTitle() + "\" was not deleted because it has "
+                    + bookingCount + (bookingCount == 1 ? " booking." : " bookings."));
+        }
+        workshopRepository.delete(workshop);
+        return workshop.getTitle();
+    }
+
+
+//    helper methods
     private List<WorkshopViewModel> toWorkshopViewModels(List<Workshop> workshops, LocalDateTime now) {
         return workshops.stream()
-                .map(w -> new WorkshopViewModel(w, 0L, now))
+                .map(w -> new WorkshopViewModel(w, bookingRepository.countByWorkshopId(w.getId()), now))
                 .toList();
     }
 

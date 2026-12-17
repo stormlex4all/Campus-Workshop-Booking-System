@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Registrations')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="container">
+  <div th:replace="~{fragments/layout :: flash}"></div>
+
+  <p><a th:href="@{/admin/workshops}">&larr; Back to manage workshops</a></p>
+
+  <div class="page-heading">
+    <div>
+      <h1>Registrations</h1>
+      <p class="lead-small">
+        <strong th:text="${workshop.title}">Workshop</strong>
+        · <span th:text="${#temporals.format(workshop.startTime, 'EEE, MMM d, yyyy h:mm a')}">Start</span>
+        <span class="badge badge-past" th:if="${workshop.started}">Past</span>
+      </p>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <span class="stat-label">Total registrations</span>
+      <span class="stat-value" th:text="${#lists.size(registrations)}">2</span>
+    </div>
+    <div class="stat">
+      <span class="stat-label">Capacity</span>
+      <span class="stat-value" th:text="${workshop.capacity}">20</span>
+    </div>
+    <div class="stat">
+      <span class="stat-label">Seats left</span>
+      <span class="stat-value" th:text="${workshop.seatsLeft}">18</span>
+    </div>
+  </div>
+
+  <div class="empty-state" th:if="${#lists.isEmpty(registrations)}">
+    <p>No students have registered for this workshop yet.</p>
+  </div>
+
+  <div class="table-wrap" th:unless="${#lists.isEmpty(registrations)}">
+    <table class="data-table">
+      <thead>
+      <tr>
+        <th>#</th>
+        <th>Student name</th>
+        <th>Email</th>
+        <th>Booked at</th>
+        <th></th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr th:each="r, iter : ${registrations}">
+        <td th:text="${iter.count}">1</td>
+        <td class="strong" th:text="${r.studentName}">Name</td>
+        <td th:text="${r.studentEmail}">email</td>
+        <td th:text="${#temporals.format(r.bookedAt, 'MMM d, yyyy h:mm a')}">Booked</td>
+        <td>
+          <form class="inline-form" th:action="@{/admin/bookings/{id}/remove(id=${r.bookingId})}" method="post"
+                th:data-name="${r.studentName}"
+                onsubmit="return confirm('Remove ' + this.dataset.name + ' from this workshop?');">
+            <button type="submit" class="link-button danger">Remove</button>
+          </form>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

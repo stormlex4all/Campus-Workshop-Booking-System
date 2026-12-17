@@ -13,20 +13,25 @@ public class Workshop {
 
     protected Workshop() {}
 
-    public Workshop(String title, String category, String presenter, Integer durationMinutes, Integer capacity) {
+
+    public Workshop(String title, String category, String presenter, Integer durationMinutes,
+                    Integer capacity, LocalDateTime startTime) {
         this.title = title;
         this.category = category;
         this.presenter = presenter;
         this.durationMinutes = durationMinutes;
         this.capacity = capacity;
+        this.startTime = startTime;
     }
 
-    public void changeDetails(String title, String category, String presenter, Integer durationMinutes, Integer capacity) {
+    public void changeDetails(String title, String category, String presenter, Integer durationMinutes,
+                              Integer capacity, LocalDateTime startTime) {
         this.title = title;
         this.category = category;
         this.presenter = presenter;
         this.durationMinutes = durationMinutes;
         this.capacity = capacity;
+        this.startTime = startTime;
     }
 
     @Id
