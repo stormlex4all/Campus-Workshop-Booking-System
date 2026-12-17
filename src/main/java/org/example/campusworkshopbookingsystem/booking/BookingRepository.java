@@ -17,4 +17,7 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
 
     @EntityGraph(attributePaths = "workshop")
     List<Booking> findByStudentIdOrderByWorkshopStartTimeAsc(Long studentId);
+
+    @EntityGraph(attributePaths = "student")
+    List<Booking> findByWorkshopIdOrderByBookedAtAsc(Long workshopId);
 }

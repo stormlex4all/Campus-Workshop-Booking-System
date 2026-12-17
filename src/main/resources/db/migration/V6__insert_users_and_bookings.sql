@@ -1,4 +1,4 @@
---   Demo data. All info is fictional; classroom demo logins are listed in README.md.
+--   Demo data. Classroom demo logins are listed in README.md.
 --   admin@campus.test / Admin@2221 (ADMIN)
 --   alex.student@campus.test / Student@2221 (STUDENT)
 --   bella.student@campus.test / Student@2221 (STUDENT)

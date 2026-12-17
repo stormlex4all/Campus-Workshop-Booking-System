@@ -13,4 +13,7 @@ public interface WorkshopRepository extends JpaRepository<Workshop, Long> {
             String presenter,
             String title,
             LocalDateTime now);
+
+    /** Administrator list: every workshop, past and upcoming, earliest start first. */
+    List<Workshop> findAllByOrderByStartTimeAscIdAsc();
 }

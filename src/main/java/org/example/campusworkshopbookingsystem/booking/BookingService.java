@@ -90,31 +90,33 @@ public class BookingService {
                 .toList();
     }
 
-//    /** Students registered for one workshop, earliest booking first. */
-//    public List<RegistrationView> findRegistrations(Long workshopId) {
-//        if (!workshopRepository.existsById(workshopId)) {
-//            throw new WorkshopNotFoundException(workshopId);
-//        }
-//        return bookingRepository.findRegistrations(workshopId).stream()
-//                .map(RegistrationView::new)
-//                .toList();
-//    }
+//    Admin
+
+    /** Students registered for one workshop, earliest booking first. */
+    public List<RegistrationView> findRegistrations(Long workshopId) {
+        if (!workshopRepository.existsById(workshopId)) {
+            throw new WorkshopNotFoundException(workshopId);
+        }
+        return bookingRepository.findByWorkshopIdOrderByBookedAtAsc(workshopId).stream()
+                .map(RegistrationView::new)
+                .toList();
+    }
 
     /**
      * Administrator removal (team-of-three). Allowed at any time, including after the
      * workshop has started. Returns details for the confirmation message and redirect.
      */
-//    @Transactional
-//    public RemovedRegistration removeAsAdmin(Long bookingId) {
-//        Booking booking = bookingRepository.findById(bookingId)
-//                .orElseThrow(() -> new BookingRefusedException("That registration no longer exists."));
-//        RemovedRegistration removed = new RemovedRegistration(
-//                booking.getWorkshop().getId(),
-//                booking.getWorkshop().getTitle(),
-//                booking.getStudent().getFullName());
-//        bookingRepository.delete(booking);
-//        return removed;
-//    }
-//
-//    public record RemovedRegistration(Long workshopId, String workshopTitle, String studentName) {}
+    @Transactional
+    public RemovedRegistration removeAsAdmin(Long bookingId) {
+        Booking booking = bookingRepository.findById(bookingId)
+                .orElseThrow(() -> new BookingRefusedException("That registration no longer exists."));
+        RemovedRegistration removed = new RemovedRegistration(
+                booking.getWorkshop().getId(),
+                booking.getWorkshop().getTitle(),
+                booking.getStudent().getFullName());
+        bookingRepository.delete(booking);
+        return removed;
+    }
+
+    public record RemovedRegistration(Long workshopId, String workshopTitle, String studentName) {}
 }
